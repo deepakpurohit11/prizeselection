@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAYAS Prize Selection — IIT Kanpur</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Floating ambient orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- ── PAGE ── -->
+  <main class="page">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-crest">
+        <div class="crest-ring">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="8" stroke="#e8c96d" stroke-width="1"/>
+            <path d="M16 4 L16 28 M4 16 L28 16" stroke="#e8c96d" stroke-width="0.8" stroke-dasharray="2 3"/>
+            <circle cx="16" cy="16" r="3" fill="#e8c96d" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+      <p class="header-eyebrow">PRAYAS (Prabandhan) · IIT Kanpur</p>
+      <h1 class="header-title">Select Your Prize</h1>
+      <p class="header-sub">Congratulations, <strong>Ankita</strong> — you've earned it.</p>
+      <div class="header-divider">
+        <span></span>
+        <i>✦</i>
+        <span></span>
+      </div>
+    </header>
+
+    <!-- Prize Grid -->
+    <section class="prize-grid" id="prizeGrid">
+
+      <!-- Card 1: Laptop -->
+      <article class="prize-card" id="card-laptop" onclick="openConfirmModal('laptop')">
+        <div class="prize-ribbon">Option 01</div>
+        <p class="prize-label">Prize Choice</p>
+        <h2 class="prize-name">Windows Laptop</h2>
+
+        <div class="prize-image-wrap">
+          <!-- Windows laptop SVG illustration -->
+          <img
+            src="https://www.svgrepo.com/show/474063/computer.svg"
+            alt="Windows Laptop"
+            class="prize-image"
+            id="laptopImg"
+          />
+        </div>
+
+        <ul class="prize-specs">
+          <li><span class="spec-dot"></span>High-performance Windows 11 device</li>
+          <li><span class="spec-dot"></span>Full keyboard &amp; productivity suite</li>
+          <li><span class="spec-dot"></span>Ideal for research &amp; development</li>
+          <li><span class="spec-dot"></span>Portable with long battery life</li>
+        </ul>
+
+        <button class="choose-btn" onclick="event.stopPropagation(); openConfirmModal('laptop')">
+          <span>Choose Laptop</span>
+        </button>
+      </article>
+
+      <!-- Card 2: Tablet -->
+      <article class="prize-card" id="card-tablet" onclick="openConfirmModal('tablet')">
+        <div class="prize-ribbon">Option 02</div>
+        <p class="prize-label">Prize Choice</p>
+        <h2 class="prize-name">Digital Tablet</h2>
+
+        <div class="prize-image-wrap">
+          <img
+            src="https://www.svgrepo.com/show/474064/tablet.svg"
+            alt="Digital Tablet"
+            class="prize-image"
+            id="tabletImg"
+          />
+        </div>
+
+        <ul class="prize-specs">
+          <li><span class="spec-dot"></span>Sleek touchscreen display</li>
+          <li><span class="spec-dot"></span>Lightweight &amp; ultra-portable</li>
+          <li><span class="spec-dot"></span>Great for reading, notes &amp; media</li>
+          <li><span class="spec-dot"></span>Stylus support for creative work</li>
+        </ul>
+
+        <button class="choose-btn" onclick="event.stopPropagation(); openConfirmModal('tablet')">
+          <span>Choose Tablet</span>
+        </button>
+      </article>
+
+    </section>
+
+    <!-- Notes Section -->
+    <section class="notes-section">
+      <p class="notes-title"><span>Additional Preferences</span></p>
+      <textarea
+        class="notes-textarea"
+        id="notesField"
+        placeholder="Share any specific preferences, requirements, or specifications you'd like us to consider — brand, colour, storage size, accessories, or anything else. (Optional)"
+        maxlength="500"
+      ></textarea>
+      <p class="notes-hint"><span id="charCount">0</span> / 500</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-logo">Indian Institute of Technology, Kanpur</p>
+      <p class="footer-text">Organizing Committee, Prabandhan · DIR/IITK/2026</p>
+    </footer>
+
+  </main>
+
+
+  <!-- ══════════════ CONFIRMATION MODAL ══════════════ -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box" id="confirmBox">
+      <div class="modal-icon" id="modalIcon">🎁</div>
+      <p class="modal-eyebrow">Confirm Your Selection</p>
+      <h2 class="modal-title" id="modalTitle">Finalise as your prize?</h2>
+      <p class="modal-body" id="modalBody">
+        You have chosen a <span class="prize-highlight" id="chosenPrizeLabel"></span> as your final prize.
+        This selection will be recorded and the prize will be awarded to you. Are you sure?
+      </p>
+      <div class="modal-actions">
+        <button class="btn-confirm" onclick="confirmChoice()">
+          Yes, Finalise
+        </button>
+        <button class="btn-cancel" onclick="closeConfirmModal()">
+          No, Go Back
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════ SUCCESS MODAL ══════════════ -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true">
+    <div class="modal-box success-modal" id="successBox">
+
+      <div class="success-checkmark">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#a855f7" stroke-width="1.5"/>
+          <path class="check-path"
+            d="M11 20.5 L17.5 27 L29 13"
+            stroke="#c084fc"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+
+      <p class="modal-eyebrow">Selection Recorded</p>
+      <h2 class="modal-title">Your prize has been confirmed!</h2>
+      <p class="modal-body">
+        Thank you, Ankita. Your selection has been successfully recorded. The Organising Committee will be in touch with you soon.
+      </p>
+
+      <div class="success-details">
+        <div class="success-detail-row">
+          <span class="detail-key">Prize</span>
+          <span class="detail-val" id="successPrizeName">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="detail-key">Award Date</span>
+          <span class="detail-val">August 2026</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="detail-key">Organised by</span>
+          <span class="detail-val">PRAYAS, IIT Kanpur</span>
+        </div>
+      </div>
+
+      <button class="success-close" onclick="closeSuccessModal()">
+        Done
+      </button>
+
+    </div>
+  </div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
